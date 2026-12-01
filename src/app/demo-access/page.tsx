@@ -165,15 +165,22 @@ export default function DemoAccess() {
   return (
     <main className="min-h-screen bg-[#f5f6f8] text-[#142b3d]">
       <header className="h-[72px] border-b border-[#e2e8f0] bg-white">
-        <div className="mx-auto flex h-full w-full max-w-[1100px] items-center justify-between px-5">
-          <Link href="/" className="flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-2">
-            <span className="grid size-9 place-items-center rounded-md bg-[#142b3d] text-sm font-bold text-white">D</span>
-            <span>
-              <strong className="block text-sm leading-none">District Administration</strong>
-              <small className="mt-1.5 block text-[8px] font-bold tracking-[0.16em] text-[#718293]">OPERATIONS PLATFORM</small>
-            </span>
-          </Link>
-          <Link href="/" className="flex items-center gap-2 rounded-sm text-xs font-semibold text-[#526273] transition-colors duration-200 hover:text-[#247b78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-4 motion-reduce:transition-none">
+        <div className="mx-auto flex h-full w-full max-w-[1100px] items-center gap-5 px-5">
+          <div className="demo-header-marquee min-w-0 flex-1" aria-hidden="true">
+            <div className="demo-header-marquee__track">
+              {[0, 1, 2].map((copy) => (
+                <div className="demo-header-marquee__sequence" key={copy}>
+                  <span>District Administration</span>
+                  <span className="demo-header-marquee__separator">·</span>
+                  <span>Intelligent Operations</span>
+                  <span className="demo-header-marquee__separator">·</span>
+                  <span>Connected Citizen Services</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <span className="sr-only">District Administration · Intelligent Operations · Connected Citizen Services</span>
+          <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-xs font-semibold text-[#526273] transition-colors duration-200 hover:text-[#247b78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-4 motion-reduce:transition-none">
             <ArrowLeft size={15} />
             Back to home
           </Link>
@@ -277,9 +284,63 @@ export default function DemoAccess() {
           from { opacity: 0; transform: translateY(5px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes demoHeaderMarquee {
+          from { transform: translateX(-33.333333%); }
+          to { transform: translateX(0); }
+        }
+        .demo-header-marquee {
+          position: relative;
+          height: 100%;
+          overflow: hidden;
+        }
+        .demo-header-marquee::before,
+        .demo-header-marquee::after {
+          position: absolute;
+          z-index: 1;
+          top: 0;
+          bottom: 0;
+          width: 28px;
+          content: "";
+          pointer-events: none;
+        }
+        .demo-header-marquee::before {
+          left: 0;
+          background: linear-gradient(to right, #fff 20%, transparent);
+        }
+        .demo-header-marquee::after {
+          right: 0;
+          background: linear-gradient(to left, #fff 20%, transparent);
+        }
+        .demo-header-marquee__track {
+          display: flex;
+          width: max-content;
+          height: 100%;
+          animation: demoHeaderMarquee 23s linear infinite;
+          will-change: transform;
+        }
+        .demo-header-marquee__sequence {
+          display: flex;
+          flex: none;
+          align-items: center;
+          gap: 0.65rem;
+          padding-right: 2rem;
+          color: #142b3d;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          white-space: nowrap;
+        }
+        .demo-header-marquee__separator {
+          color: #247b78;
+        }
         .role-option { min-height: 78px; }
         .role-preview-enter { animation: rolePreviewEnter 220ms ease-out both; }
         @media (prefers-reduced-motion: reduce) {
+          .demo-header-marquee__track {
+            animation: none;
+            transform: translateX(0);
+            will-change: auto;
+          }
           .role-preview-enter { animation: none; }
         }
       `}</style>
