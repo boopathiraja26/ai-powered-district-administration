@@ -17,23 +17,23 @@ import {
 const stages = [
   {
     eyebrow: "01 / CITIZEN SERVICES",
-    title: "Understand every request.",
-    copy: "Simplify citizen requests, grievance routing and certificate assistance through intelligent analysis and officer review.",
+    title: "Connected citizen services",
+    copy: "Grievances, certificates, licences and citizen request tracking.",
   },
   {
     eyebrow: "02 / ADMINISTRATIVE OPERATIONS",
-    title: "Coordinate every action.",
-    copy: "Connect departments, responsibilities, deadlines, files, meetings and field activities within accountable operational records.",
+    title: "Coordinated departmental operations",
+    copy: "Instructions, tasks, files, meetings and field activities.",
   },
   {
     eyebrow: "03 / KNOWLEDGE AND AI ASSISTANCE",
-    title: "Make informed decisions.",
-    copy: "Retrieve relevant administrative documents and review evidence-backed AI recommendations.",
+    title: "Evidence-informed administration",
+    copy: "Document intelligence, knowledge retrieval and reviewed AI recommendations.",
   },
   {
     eyebrow: "04 / DISTRICT OPERATIONS INTELLIGENCE",
-    title: "Verify every outcome.",
-    copy: "Monitor departmental responsibilities, deadlines, pending approvals and verified outcomes.",
+    title: "District operational visibility",
+    copy: "Departmental progress, deadlines, pending approvals and verified outcomes.",
   },
 ] as const;
 
@@ -80,7 +80,7 @@ function HeroPreview() {
           </div>
         ))}
       </div>
-      <div className="overview-record"><span />Shared Accountable Work Record</div>
+      <div className="overview-record"><span />Accountable Work Record · common structure</div>
       <p className="hero-principle">AI assists. Software executes. <strong>Authorised officers decide.</strong></p>
     </div>
   );
@@ -96,15 +96,15 @@ function CitizenVisual({compact = false}: {compact?: boolean}) {
       <div className="citizen-grid">
         <article className="form-panel">
           <small>NEW REQUEST</small>
-          <h4>Drinking water unavailable</h4>
-          <p>“No supply for five days in Ward 12. Residents cannot access drinking water.”</p>
-          <div className="field-line"><span>Location</span><b>Ward 12</b></div>
-          <div className="field-line"><span>Channel</span><b>Citizen assisted</b></div>
+          <h4>Residence certificate request</h4>
+          <p>“I would like to apply for a residence certificate and track its progress.”</p>
+          <div className="field-line"><span>Service</span><b>Certificate</b></div>
+          <div className="field-line"><span>Channel</span><b>Citizen portal</b></div>
         </article>
         <div className="flow-column">
-          <div className="flow-node ai"><Sparkles size={13}/><div><small>AI ASSIST</small><b>Drinking water</b><span>High urgency · 5 days</span></div></div>
+          <div className="flow-node ai"><Sparkles size={13}/><div><small>ASSESSMENT</small><b>Application details</b><span>Ready for review</span></div></div>
           <span className="connector down"><i /></span>
-          <div className="flow-node review"><ShieldCheck size={13}/><div><small>OFFICER REVIEW</small><b>Public Works</b><span>Approve routing</span></div></div>
+          <div className="flow-node review"><ShieldCheck size={13}/><div><small>OFFICER REVIEW</small><b>Service delivery</b><span>Approve or return</span></div></div>
         </div>
       </div>
     </div>
@@ -116,19 +116,19 @@ function OperationsVisual({compact = false}: {compact?: boolean}) {
     <div className={`stage-ui operations-ui ${compact ? "compact-ui" : ""}`}>
       <div className="stage-toolbar">
         <div><span className="stage-icon"><Layers3 size={14} /></span><b>Administrative coordination</b></div>
-        <span className="live-pill">AWR-2609 · Illustrative</span>
+        <span className="live-pill">Illustrative workflow</span>
       </div>
       <div className="instruction-row">
-        <div className="instruction-card"><small>ADMINISTRATIVE INSTRUCTION</small><b>Resolve Ward 12 water outage</b><span>Public Works · due 14 Nov</span></div>
+        <div className="instruction-card"><small>ADMINISTRATIVE INSTRUCTION</small><b>Prepare a field activity brief</b><span>Responsibility and due date recorded</span></div>
         <ArrowRight className="instruction-arrow" size={20}/>
-        <div className="task-card"><small>DEPARTMENT ASSIGNMENT</small><b>Inspect Ward 12 supply</b><span>Assigned to N. Iyer</span></div>
+        <div className="task-card"><small>ASSIGNED RESPONSIBILITY</small><b>Coordinate field activity</b><span>Progress update required</span></div>
       </div>
       <div className="task-lanes">
-        <div><span>Department task</span><b>Check water point</b><small>In progress</small></div>
+        <div><span>Department task</span><b>Responsibility assigned</b><small>In progress</small></div>
         <span className="lane-line" />
-        <div><span>Field evidence</span><b>Supply restored</b><small>Update pending</small></div>
+        <div><span>Field activity</span><b>Progress recorded</b><small>Evidence attached</small></div>
         <span className="lane-line" />
-        <div><span>Officer review</span><b>Verify resolution</b><small>Awaiting officer</small></div>
+        <div><span>Supervisory review</span><b>Verify progress</b><small>Review required</small></div>
       </div>
     </div>
   );
@@ -141,18 +141,18 @@ function KnowledgeVisual({compact = false}: {compact?: boolean}) {
         <div><span className="stage-icon"><FileText size={14} /></span><b>Knowledge assistance</b></div>
         <span className="live-pill">Cited retrieval</span>
       </div>
-      <div className="question-row"><Search size={14}/><span>Which department handles a five-day drinking-water outage?</span></div>
+      <div className="question-row"><Search size={14}/><span>Which guidance applies to a district field activity?</span></div>
       <div className="retrieval-grid">
         <article className="source-panel">
-          <small>APPROVED SOURCE · PWD-2026-18</small>
-          <h4>Emergency Water Supply Procedure</h4>
-          <p>For an interruption lasting more than <mark>72 hours</mark>, the district public works office coordinates...</p>
-          <p className="muted-source">Field evidence must be recorded and submitted for supervisory verification.</p>
+          <small>APPROVED SOURCE · DG-2026-18</small>
+          <h4>District Field Activity Guidance</h4>
+          <p>The relevant guidance identifies the required <mark>review steps</mark> before an activity is closed...</p>
+          <p className="muted-source">Supporting documents remain available for officer review.</p>
         </article>
         <article className="answer-panel">
           <div className="answer-label"><Sparkles size={12}/> ILLUSTRATIVE AI OUTPUT</div>
-          <h4>Public Works</h4>
-          <p>The retrieved circular identifies Public Works for coordination after a 72-hour outage.</p>
+          <h4>Evidence-backed recommendation</h4>
+          <p>Relevant guidance and cited evidence are ready for officer review.</p>
           <span>Source: passage 0412</span>
           <button type="button" tabIndex={-1}>Review recommendation</button>
         </article>
@@ -169,20 +169,20 @@ function IntelligenceVisual({compact = false}: {compact?: boolean}) {
         <span className="live-pill">Illustrative</span>
       </div>
       <div className="intelligence-metrics">
-        <div><strong>1</strong><span>Active work</span></div>
-        <div><strong>1</strong><span>At risk</span></div>
-        <div><strong>1</strong><span>Verified outcome</span></div>
+        <div><strong>6</strong><span>Departments reporting</span></div>
+        <div><strong>2</strong><span>Pending approvals</span></div>
+        <div><strong>8</strong><span>Verified outcomes</span></div>
       </div>
       <div className="intelligence-grid">
         <article className="awr-panel">
           <small>DEPARTMENT PROGRESS</small>
-          <div><b>Public Works · Ward 12 response</b><span className="awr-track"><i style={{ width: "100%" }} /></span></div>
+          <div><b>Responsibilities on track</b><span className="awr-track"><i style={{ width: "72%" }} /></span></div>
         </article>
         <article className="approval-panel">
-          <small>OUTCOME REVIEW</small>
-          <div><i className="success-dot" /><b>Water supply update</b><span>Verified</span></div>
-          <div><i className="success-dot" /><b>Ward 12 response</b><span>Officer approved</span></div>
-          <div><i className="success-dot" /><b>AWR-2609</b><span>Record linked</span></div>
+          <small>APPROVALS AND OUTCOMES</small>
+          <div><i className="warn-dot" /><b>Instruction review</b><span>Pending</span></div>
+          <div><i className="warn-dot" /><b>Deadline extension</b><span>In review</span></div>
+          <div><i className="success-dot" /><b>Verified outcome</b><span>Recorded</span></div>
         </article>
       </div>
     </div>
@@ -193,23 +193,31 @@ function ProductCanvas({active}: {active: number}) {
   const scenes = [
     {
       label: "CITIZEN SERVICES",
-      status: "Officer review required",
-      steps: ["Citizen request", "AI-assisted classification", "Officer-approved routing"],
+      title: "Connected citizen services",
+      copy: "Grievances, certificates, licences and citizen request tracking.",
+      status: "Service delivery follows officer review",
+      steps: ["Request received", "Assessment and review", "Service delivery"],
     },
     {
       label: "ADMINISTRATIVE OPERATIONS",
-      status: "Progress and evidence connected",
-      steps: ["Administrative instruction", "Department assignment", "Progress and evidence"],
+      title: "Coordinated departmental operations",
+      copy: "Instructions, tasks, files, meetings and field activities.",
+      status: "Progress ready for supervisory review",
+      steps: ["Responsibility assigned", "Progress recorded", "Supervisory review"],
     },
     {
       label: "KNOWLEDGE AND AI ASSISTANCE",
-      status: "Recommendation awaits human review",
-      steps: ["Officer question", "Relevant source retrieval", "Cited recommendation", "Human review"],
+      title: "Evidence-informed administration",
+      copy: "Document intelligence, knowledge retrieval and reviewed AI recommendations.",
+      status: "Relevant evidence ready for officer review",
+      steps: ["Information requested", "Relevant evidence retrieved", "Officer review"],
     },
     {
       label: "DISTRICT OPERATIONS INTELLIGENCE",
-      status: "Officer verified restoration outcome",
-      steps: ["Operational progress", "Approval review", "Verified outcome"],
+      title: "District operational visibility",
+      copy: "Departmental progress, deadlines, pending approvals and verified outcomes.",
+      status: "Progress, approvals and verified outcomes in view",
+      steps: ["Operational monitoring", "Approval review", "Verified outcomes"],
     },
   ] as const;
   const scene = scenes[active];
@@ -218,13 +226,13 @@ function ProductCanvas({active}: {active: number}) {
     <div className="sticky-frame" data-stage={active} aria-label={`${scene.label} illustrative workflow`}>
       <div className="product-canvas">
         <div className="canvas-header">
-          <div><span className="canvas-mark" /><span>ACCOUNTABLE WORK RECORD</span></div>
+          <div><span className="canvas-mark" /><span>ACCOUNTABLE WORK RECORD STRUCTURE</span></div>
           <span className="canvas-synthetic">Illustrative · synthetic</span>
         </div>
         <div className="canvas-context">
           <span>{scene.label}</span>
-          <h3>Drinking-water outage · Ward 12</h3>
-          <p>One request, connected through review to a verified outcome.</p>
+          <h3>{scene.title}</h3>
+          <p>{scene.copy}</p>
         </div>
         <div className="canvas-scene" key={active}>
           <div className={`canvas-steps canvas-steps-${scene.steps.length}`}>
@@ -239,8 +247,8 @@ function ProductCanvas({active}: {active: number}) {
         </div>
         <div className="canvas-status"><i /><span>{scene.status}</span></div>
         <div className="canvas-footer">
-          <span>AWR-2609 · Public Works</span>
-          <span>AI output is illustrative, not live</span>
+          <span>Accountable Work Record · common structure</span>
+          <span>Illustrative workflow · not live AI</span>
         </div>
       </div>
     </div>
@@ -269,7 +277,7 @@ function Scrollytelling() {
     <section className="scrolly-section" id="workflows">
       <div className="scrolly-heading">
         <div><span>PRODUCT WORKFLOW</span><h2>How connected administration works.</h2></div>
-        <p>One Accountable Work Record links requests, ownership, deadlines, evidence and decisions across departments.</p>
+        <p>Accountable Work Records provide a common structure for ownership, deadlines, evidence and decisions.</p>
       </div>
       <div className="scrolly-layout">
         <div className="sticky-column">
@@ -325,7 +333,7 @@ export default function Home() {
         <div className="section-inner">
           <div className="platform-intro">
             <div><span>THE PLATFORM</span><h2>Four connected capabilities.</h2></div>
-            <p>Requests, responsibilities and evidence come together in one shared foundation: the Accountable Work Record.</p>
+            <p>Each activity has an Accountable Work Record for its responsibilities, evidence and decisions.</p>
           </div>
           <div className="capability-grid">
             {[
@@ -348,21 +356,21 @@ export default function Home() {
       <section className="connected-workflows">
         <div className="section-inner">
           <div className="section-heading">
-            <div><span>CONNECTED WORKFLOWS</span><h2>Two paths. One accountable record.</h2></div>
+            <div><span>CONNECTED WORKFLOWS</span><h2>Connected workflows. Accountable outcomes.</h2></div>
           </div>
           <div className="workflow-grid">
             <article>
-              <div className="workflow-title"><span>01</span><b>Citizen grievance resolution</b></div>
+              <div className="workflow-title"><span>01</span><b>Citizen service delivery</b></div>
               <div className="workflow-line">
-                {["Submission","AI analysis","Officer approval","Department","Field evidence","Verified closure"].map((step, i) => (
+                {["Request","Registration","Assessment","Officer review","Service delivery","Verified closure"].map((step, i) => (
                   <div key={step} className={i === 5 ? "workflow-node complete" : "workflow-node"}><i>{i + 1}</i><span>{step}</span></div>
                 ))}
               </div>
             </article>
             <article>
-              <div className="workflow-title"><span>02</span><b>Internal administrative coordination</b></div>
+              <div className="workflow-title"><span>02</span><b>Administrative operations</b></div>
               <div className="workflow-line">
-                {["Collector instruction","Departmental tasks","Progress & evidence","Supervisory verification"].map((step, i) => (
+                {["Instruction","Assignment","Progress and evidence","Supervisory verification"].map((step, i) => (
                   <div key={step} className={i === 3 ? "workflow-node complete" : "workflow-node"}><i>{i + 1}</i><span>{step}</span></div>
                 ))}
               </div>
