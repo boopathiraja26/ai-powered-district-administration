@@ -43,20 +43,20 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
   const key=section;
   const page=titles[key] ?? {title:key.charAt(0).toUpperCase()+key.slice(1),subtitle:"District operations workspace.",columns:["Reference","Item","Department","Owner","Updated","Status"],rows:[["DW-001","Synthetic operational record","District Administration","R. Mehta","Today","Active"]]};
   return (
-    <main className="p-7">
-      <div className="mb-6 flex items-end justify-between"><div><div className="text-[11px] font-semibold text-[#247b78]">DISTRICT OPERATIONS</div><h1 className="mt-1 text-[26px] font-semibold tracking-[-0.03em]">{page.title}</h1><p className="mt-2 text-xs text-[#64748b]">{page.subtitle}</p></div><button className="flex h-9 items-center gap-2 rounded-md bg-[#247b78] px-4 text-xs font-semibold text-white"><Plus size={14}/> Add record</button></div>
-      <div className="rounded-lg border border-[#e2e8f0] bg-white">
-        <div className="flex h-14 items-center justify-between border-b border-[#edf1f3] px-4">
-          <div className="flex h-8 w-65 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-xs text-[#82909d]"><Search size={13}/> Search records</div>
-          <div className="flex gap-2"><button className="flex h-8 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-[11px]"><Filter size={12}/> Filter</button><button className="grid size-8 place-items-center rounded-md border border-[#e2e8f0]"><SlidersHorizontal size={13}/></button></div>
+    <main className="min-w-0 p-4 sm:p-6 lg:p-7">
+      <div className="mb-6 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-end"><div className="min-w-0"><div className="text-[11px] font-semibold text-[#247b78]">DISTRICT OPERATIONS</div><h1 className="mt-1 text-[26px] font-semibold tracking-[-0.03em]">{page.title}</h1><p className="mt-2 text-xs text-[#64748b]">{page.subtitle}</p></div><button className="flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#247b78] px-4 text-xs font-semibold text-white"><Plus size={14}/> Add record</button></div>
+      <div className="min-w-0 rounded-lg border border-[#e2e8f0] bg-white">
+        <div className="flex flex-col gap-2 border-b border-[#edf1f3] p-3 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-0">
+          <div className="flex h-11 w-full min-w-0 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-xs text-[#82909d] sm:h-9 sm:w-65"><Search size={13}/> Search records</div>
+          <div className="flex gap-2"><button className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-[11px] sm:min-h-9 sm:flex-none"><Filter size={12}/> Filter</button><button aria-label="More table filters" className="grid size-11 shrink-0 place-items-center rounded-md border border-[#e2e8f0] sm:size-9"><SlidersHorizontal size={13}/></button></div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+        <div className="max-w-full overflow-x-auto overscroll-x-contain">
+          <table className="w-full min-w-[700px] border-collapse text-left">
             <thead><tr>{page.columns.map(col=><th key={col} className="border-b border-[#edf1f3] bg-[#fafbfb] px-4 py-3 text-[10px] font-semibold text-[#64748b]">{col}</th>)}</tr></thead>
             <tbody>{page.rows.map(row=><tr key={row[0]} className="border-b border-[#edf1f3] last:border-0 hover:bg-[#fafcfc]">{row.map((cell,i)=><td key={i} className={`px-4 py-4 text-[11px] ${i===0?"font-semibold text-[#247b78]":i===row.length-1?"":"text-[#526273]"}`}>{i===row.length-1?<span className={`rounded-full px-2.5 py-1 text-[9px] ${cell==="Completed"?"bg-[#e7f4ed] text-[#16865d]":cell==="Overdue"?"bg-[#fdecec] text-[#dc2626]":"bg-[#edf3f7] text-[#2563eb]"}`}>{cell}</span>:cell}</td>)}</tr>)}</tbody>
           </table>
         </div>
-        <div className="flex h-12 items-center justify-between px-4 text-[10px] text-[#82909d]"><span>Showing {page.rows.length} records</span><div className="flex gap-1"><button className="rounded border border-[#e2e8f0] px-2 py-1">Previous</button><button className="rounded border border-[#e2e8f0] px-2 py-1">Next</button></div></div>
+        <div className="flex min-h-14 flex-wrap items-center justify-between gap-2 px-4 py-2 text-[10px] text-[#82909d]"><span>Showing {page.rows.length} records</span><div className="flex gap-1"><button className="min-h-10 rounded border border-[#e2e8f0] px-3 py-1">Previous</button><button className="min-h-10 rounded border border-[#e2e8f0] px-3 py-1">Next</button></div></div>
       </div>
     </main>
   );

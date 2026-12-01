@@ -163,8 +163,8 @@ export default function DemoAccess() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f5f6f8] text-[#142b3d]">
-      <header className="h-18 border-b border-[#e2e8f0] bg-white">
+    <main className="demo-access-page min-h-screen bg-[#f5f6f8] text-[#142b3d]">
+      <header className="demo-access-header h-18 border-b border-[#e2e8f0] bg-white">
         <div className="mx-auto flex h-full w-full max-w-275 items-center gap-5 px-5">
           <div className="demo-header-marquee min-w-0 flex-1" aria-hidden="true">
             <div className="demo-header-marquee__track">
@@ -180,7 +180,7 @@ export default function DemoAccess() {
             </div>
           </div>
           <span className="sr-only">District Administration · Intelligent Operations · Connected Citizen Services</span>
-          <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-xs font-semibold text-[#526273] transition-colors duration-200 hover:text-[#247b78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-4 motion-reduce:transition-none">
+          <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm px-2 text-xs font-semibold text-[#526273] transition-colors duration-200 hover:text-[#247b78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-4 motion-reduce:transition-none">
             <ArrowLeft size={15} />
             Back to home
           </Link>

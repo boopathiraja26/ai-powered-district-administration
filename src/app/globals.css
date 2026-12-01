@@ -280,3 +280,245 @@ html { scroll-behavior:smooth; }
   }
   .role-preview-enter { animation: none; }
 }
+
+.workspace-sidebar {
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.demo-access-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.demo-access-header {
+  height: calc(4.5rem + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 48px;
+  }
+
+  .scrolly-section {
+    min-height: auto;
+    padding: 56px 0 64px;
+  }
+
+  .stage-column {
+    padding-bottom: 0;
+  }
+
+  .stage-story {
+    min-height: 0;
+    padding: 36px 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .compact-ui,
+  .compact-ui.stage-ui {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-top: 20px;
+    overflow: visible;
+  }
+
+  .compact-ui .citizen-grid,
+  .compact-ui .retrieval-grid,
+  .compact-ui .intelligence-metrics,
+  .compact-ui .intelligence-grid {
+    height: auto;
+    min-height: 0;
+  }
+
+  .compact-ui .instruction-row {
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .compact-ui .answer-panel {
+    display: block;
+  }
+
+  .compact-ui .approval-panel {
+    display: block;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+
+  .scrolly-section {
+    padding: 42px 0 48px;
+  }
+
+  .stage-story {
+    padding: 28px 0;
+  }
+
+  .compact-ui .citizen-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .compact-ui .form-panel {
+    padding: 14px;
+  }
+
+  .compact-ui .form-panel h4 {
+    margin-top: 18px;
+  }
+
+  .compact-ui .flow-column {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .compact-ui .flow-node {
+    width: 100%;
+    min-height: 72px;
+  }
+
+  .compact-ui .instruction-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .compact-ui .instruction-card,
+  .compact-ui .task-card {
+    width: auto;
+    min-width: 0;
+    min-height: 92px;
+    flex: 1 1 100%;
+  }
+
+  .compact-ui .instruction-card b,
+  .compact-ui .task-card b {
+    overflow-wrap: anywhere;
+  }
+
+  .compact-ui .instruction-arrow {
+    display: none;
+  }
+
+  .compact-ui .task-lanes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 12px;
+  }
+
+  .compact-ui .task-lanes > div {
+    height: auto;
+    min-height: 82px;
+  }
+
+  .compact-ui .lane-line {
+    display: none;
+  }
+
+  .compact-ui .question-row {
+    height: auto;
+    min-height: 52px;
+    margin: 12px 12px 0;
+    padding: 10px;
+  }
+
+  .compact-ui .retrieval-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .compact-ui .source-panel,
+  .compact-ui .answer-panel {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .compact-ui .source-panel h4 {
+    margin-top: 14px;
+  }
+
+  .compact-ui .answer-panel h4 {
+    font-size: 18px;
+  }
+
+  .compact-ui .intelligence-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .compact-ui .intelligence-metrics > div {
+    min-width: 0;
+    padding: 8px;
+  }
+
+  .compact-ui .intelligence-metrics span {
+    overflow-wrap: anywhere;
+  }
+
+  .compact-ui .intelligence-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 4px 12px 12px;
+  }
+
+  .compact-ui .awr-panel,
+  .compact-ui .approval-panel {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .compact-ui .awr-panel > div {
+    height: auto;
+    min-height: 43px;
+    grid-template-columns: minmax(0, 1fr) minmax(54px, 80px);
+    gap: 8px;
+  }
+
+  .compact-ui .approval-panel > div {
+    height: auto;
+    min-height: 43px;
+    grid-template-columns: 8px minmax(0, 1fr) 62px;
+    gap: 6px;
+  }
+
+  .compact-ui .approval-panel b,
+  .compact-ui .approval-panel span {
+    overflow-wrap: anywhere;
+  }
+
+  .stage-toolbar {
+    min-height: 52px;
+    height: auto;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .stage-toolbar > div {
+    min-width: 0;
+  }
+
+  .stage-toolbar b {
+    overflow-wrap: anywhere;
+  }
+
+  .live-pill {
+    flex-shrink: 0;
+  }
+}
