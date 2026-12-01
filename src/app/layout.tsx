@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "District Administration System",
-  description: "AI-assisted district operations platform",
+  title: "AI-Powered District Administration System",
+  description:
+    "Enhancing citizen services and administrative operations through intelligent automation and responsible AI.",
 };
 
 export const viewport: Viewport = {
