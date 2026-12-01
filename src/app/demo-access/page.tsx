@@ -1,53 +1,288 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, FileCheck2 } from "lucide-react";
+import { useRef, useSyncExternalStore, type KeyboardEvent } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  CircleDashed,
+  FileCheck2,
+  MapPin,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
+
+const roleStorageKey = "district-admin-demo-role";
+const roleChangeEvent = "district-admin-demo-role-change";
+
+const roles = [
+  {
+    id: "District Collector / DM",
+    label: "District Collector / DM",
+    icon: BarChart3,
+    description: "Review district performance, oversee instructions and approvals, and monitor operations.",
+    href: "/app/dashboard",
+    capabilities: [
+      { label: "District performance", status: "Prototype" },
+      { label: "Instructions and approvals", status: "Prototype" },
+      { label: "Operational monitoring", status: "Prototype" },
+    ],
+  },
+  {
+    id: "Additional District Magistrate",
+    label: "Additional District Magistrate",
+    icon: ShieldCheck,
+    description: "Coordinate departments, manage escalations and review supervisory decisions.",
+    href: "/app/coordination",
+    capabilities: [
+      { label: "Department coordination", status: "Prototype" },
+      { label: "Escalations", status: "Prototype" },
+      { label: "Supervisory review", status: "Prototype" },
+    ],
+  },
+  {
+    id: "Department Head",
+    label: "Department Head",
+    icon: Building2,
+    description: "Manage department tasks, monitor progress and review supporting evidence.",
+    href: "/app/tasks",
+    capabilities: [
+      { label: "Task assignment", status: "Prototype" },
+      { label: "Department progress", status: "Prototype" },
+      { label: "Evidence review", status: "Prototype" },
+    ],
+  },
+  {
+    id: "Section Officer / Clerk",
+    label: "Section Officer / Clerk",
+    icon: FileCheck2,
+    description: "Process citizen requests, move files and review official documents.",
+    href: "/app/grievances",
+    capabilities: [
+      { label: "Citizen requests", status: "Prototype" },
+      { label: "File movement", status: "Prototype" },
+      { label: "Document review", status: "Prototype" },
+    ],
+  },
+  {
+    id: "Field Officer",
+    label: "Field Officer",
+    icon: MapPin,
+    description: "Record inspections, submit progress updates and attach field evidence.",
+    href: "/app/field",
+    capabilities: [
+      { label: "Inspections", status: "Prototype" },
+      { label: "Progress updates", status: "Prototype" },
+      { label: "Field evidence", status: "Prototype" },
+    ],
+  },
+  {
+    id: "IT Administrator",
+    label: "IT / Administrator",
+    icon: Settings,
+    description: "Explore the planned administration controls for platform oversight.",
+    href: "/app/reports",
+    capabilities: [
+      { label: "Access management", status: "Planned" },
+      { label: "Audit history", status: "Planned" },
+      { label: "AI availability", status: "Planned" },
+    ],
+  },
+  {
+    id: "Citizen",
+    label: "Citizen",
+    icon: UserRound,
+    description: "Explore the planned citizen-facing service experience.",
+    href: "/app/grievances",
+    capabilities: [
+      { label: "Submit requests", status: "Planned" },
+      { label: "Track progress", status: "Planned" },
+      { label: "Provide feedback", status: "Planned" },
+    ],
+  },
+] as const;
+
+type RoleId = (typeof roles)[number]["id"];
+
+function isRoleId(value: string | null): value is RoleId {
+  return roles.some((role) => role.id === value);
+}
+
+function subscribeToRole(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(roleChangeEvent, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(roleChangeEvent, onChange);
+  };
+}
+
+function getStoredRole(): RoleId {
+  const storedRoleId = window.localStorage.getItem(roleStorageKey);
+  return isRoleId(storedRoleId) ? storedRoleId : roles[0].id;
+}
+
+function getServerRole(): RoleId {
+  return roles[0].id;
+}
 
 export default function DemoAccess() {
   const router = useRouter();
-  const [role, setRole] = useState("District Collector / DM");
-  const [department, setDepartment] = useState("District Administration");
-  return (
-    <main className="grid min-h-screen bg-white lg:grid-cols-[1.08fr_.92fr]">
-      <section className="relative hidden overflow-hidden bg-[#142b3d] text-white lg:block">
-        <div className="absolute inset-0 opacity-[0.06]" style={{backgroundImage:"linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",backgroundSize:"48px 48px"}} />
-        <div className="relative mx-auto flex h-full max-w-[650px] flex-col justify-between px-12 py-10">
-          <div className="flex items-center gap-3"><div className="grid size-10 place-items-center rounded-md bg-white text-sm font-bold text-[#142b3d]">D</div><div><div className="text-sm font-bold">District Administration</div><div className="mt-1 text-[9px] tracking-[0.18em] text-[#a9bcc9]">OPERATIONS PLATFORM</div></div></div>
-          <div className="pb-16">
-            <div className="mb-6 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#82bbb7]"><span className="h-px w-8 bg-[#82bbb7]" /> DEMO WORKSPACE</div>
-            <h1 className="max-w-[560px] text-[58px] font-semibold leading-[1.03] tracking-[-0.04em]">One view of the work that moves a district forward.</h1>
-            <p className="mt-7 max-w-[520px] text-base leading-7 text-[#bed0dc]">Coordinate instructions, departments, field updates and decisions in one practical workspace.</p>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-[#a9bcc9]"><span className="size-2 rounded-full bg-[#247b78]" /> Synthetic demonstration environment</div>
-        </div>
-      </section>
+  const selectedRoleId = useSyncExternalStore(subscribeToRole, getStoredRole, getServerRole);
+  const roleButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeRole = roles.find((role) => role.id === selectedRoleId) ?? roles[0];
+  const ActiveIcon = activeRole.icon;
 
-      <section className="flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-[440px] rounded-lg border border-[#dde5e9] bg-white p-8 shadow-[0_12px_40px_rgba(20,43,61,.06)]">
-          <div className="mb-8 lg:hidden flex items-center gap-3"><div className="grid size-9 place-items-center rounded-md bg-[#142b3d] text-xs font-bold text-white">D</div><b>District Administration</b></div>
-          <div className="mb-7 flex size-11 items-center justify-center rounded-md bg-[#eaf2f3] text-[#247b78]"><Building2 size={21}/></div>
-          <div className="text-xs font-bold tracking-[0.14em] text-[#247b78]">DEMO ACCESS</div>
-          <h2 className="mt-3 text-[30px] font-semibold tracking-[-0.03em]">Enter the workspace</h2>
-          <p className="mt-2 text-sm text-[#64748b]">Select a role to explore the role-aware prototype.</p>
-          <label className="mt-7 block">
-            <span className="mb-2 block text-xs font-semibold text-[#526273]">Demo role</span>
-            <select value={role} onChange={e=>setRole(e.target.value)} className="h-12 w-full rounded-md border border-[#cfd9df] bg-white px-3 text-sm outline-none focus:border-[#247b78] focus:ring-2 focus:ring-[#247b78]/10">
-              <option>District Collector / DM</option><option>Additional District Magistrate</option><option>Department Head</option><option>Section Officer / Clerk</option><option>Field Officer</option><option>IT Administrator</option><option>Citizen</option>
-            </select>
-          </label>
-          <label className="mt-5 block">
-            <span className="mb-2 block text-xs font-semibold text-[#526273]">Department context</span>
-            <select value={department} onChange={e=>setDepartment(e.target.value)} className="h-12 w-full rounded-md border border-[#cfd9df] bg-white px-3 text-sm outline-none focus:border-[#247b78] focus:ring-2 focus:ring-[#247b78]/10">
-              <option>District Administration</option><option>Revenue</option><option>Public Works</option><option>Health</option><option>Education</option><option>Civil Supplies</option><option>Rural Development</option><option>Agriculture</option><option>Irrigation</option><option>Municipal Administration</option>
-            </select>
-          </label>
-          <button onClick={()=>router.push("/app/dashboard")} className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#247b78] text-sm font-semibold text-white hover:bg-[#1e6966]">
-            Continue to demo <ArrowRight size={16}/>
-          </button>
-          <div className="mt-6 flex gap-3 rounded-md border border-[#edf1f3] bg-[#fafbfb] p-3 text-xs leading-5 text-[#64748b]"><FileCheck2 className="mt-0.5 shrink-0 text-[#8497a5]" size={16}/><span>This environment uses synthetic data. Role access is simulated and no document or government integration is live.</span></div>
+  function selectRole(roleId: RoleId) {
+    window.localStorage.setItem(roleStorageKey, roleId);
+    window.dispatchEvent(new Event(roleChangeEvent));
+  }
+
+  function handleRoleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let nextIndex = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % roles.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + roles.length) % roles.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = roles.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectRole(roles[nextIndex].id);
+    roleButtons.current[nextIndex]?.focus();
+  }
+
+  return (
+    <main className="min-h-screen bg-[#f5f6f8] text-[#142b3d]">
+      <header className="h-[72px] border-b border-[#e2e8f0] bg-white">
+        <div className="mx-auto flex h-full w-full max-w-[1100px] items-center justify-between px-5">
+          <Link href="/" className="flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-2">
+            <span className="grid size-9 place-items-center rounded-md bg-[#142b3d] text-sm font-bold text-white">D</span>
+            <span>
+              <strong className="block text-sm leading-none">District Administration</strong>
+              <small className="mt-1.5 block text-[8px] font-bold tracking-[0.16em] text-[#718293]">OPERATIONS PLATFORM</small>
+            </span>
+          </Link>
+          <Link href="/" className="flex items-center gap-2 rounded-sm text-xs font-semibold text-[#526273] transition-colors duration-200 hover:text-[#247b78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-4 motion-reduce:transition-none">
+            <ArrowLeft size={15} />
+            Back to home
+          </Link>
         </div>
-      </section>
+      </header>
+
+      <div className="mx-auto w-full max-w-[1100px] px-5 pb-12 pt-10 sm:pt-14">
+        <section className="text-center">
+          <span className="text-[10px] font-extrabold tracking-[0.16em] text-[#247b78]">DEMO WORKSPACE</span>
+          <h1 className="mt-3 text-[34px] font-semibold leading-tight tracking-[-0.04em] sm:text-[40px]">Explore district operations.</h1>
+          <p className="mt-3 text-sm text-[#64748b] sm:text-[15px]">Choose a perspective to experience the connected platform.</p>
+        </section>
+
+        <section className="mt-9" aria-label="Choose a workspace role">
+          <div
+            role="radiogroup"
+            aria-label="Workspace role"
+            aria-orientation="horizontal"
+            className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7"
+          >
+            {roles.map((role, index) => {
+              const RoleIcon = role.icon;
+              const selected = role.id === selectedRoleId;
+              return (
+                <button
+                  key={role.id}
+                  ref={(element) => { roleButtons.current[index] = element; }}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => selectRole(role.id)}
+                  onKeyDown={(event) => handleRoleKeyDown(event, index)}
+                  className={`role-option flex min-h-[78px] flex-col items-center justify-center gap-2 rounded-md border px-2.5 py-3 text-center text-[11px] font-semibold leading-snug outline-none transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+                    selected
+                      ? "border-[#142b3d] bg-[#142b3d] text-white shadow-sm"
+                      : "border-[#dfe6ea] bg-white text-[#526273] hover:-translate-y-0.5 hover:border-[#b8c9ce] hover:text-[#142b3d]"
+                  }`}
+                >
+                  <RoleIcon size={17} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{role.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-5 overflow-hidden rounded-lg border border-[#dfe6ea] bg-white shadow-[0_8px_28px_rgba(20,43,61,.045)]" aria-label="Workspace preview">
+          <div key={activeRole.id} className="role-preview-enter">
+            <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
+              <div className="flex min-w-0 items-start gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-md bg-[#eaf2f3] text-[#247b78]">
+                  <ActiveIcon size={21} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#247b78]">WORKSPACE PREVIEW</span>
+                  <h2 className="mt-1 text-[19px] font-semibold tracking-[-0.025em]" aria-live="polite">{activeRole.label}</h2>
+                  <p className="mt-1.5 max-w-[650px] text-[13px] leading-5 text-[#64748b]">{activeRole.description}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => router.push(activeRole.href)}
+                className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-[#142b3d] px-5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#1c3a50] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247b78] focus-visible:ring-offset-2 motion-reduce:transition-none"
+              >
+                Launch workspace <ArrowRight size={15} />
+              </button>
+            </div>
+
+            <div className="border-t border-[#edf1f3] px-5 py-4 sm:px-7">
+              <h3 className="mb-3 text-[9px] font-extrabold tracking-[0.13em] text-[#82909d]">OPERATIONAL CAPABILITIES</h3>
+              <div className="grid gap-3 sm:grid-cols-3 sm:gap-0">
+                {activeRole.capabilities.map((capability, index) => {
+                  const CapabilityIcon = capability.status === "Planned" ? CircleDashed : CheckCircle2;
+                  return (
+                    <div
+                      className={`flex min-w-0 items-start gap-2.5 ${index > 0 ? "sm:border-l sm:border-[#edf1f3] sm:pl-5" : ""} ${index < 2 ? "sm:pr-4" : ""}`}
+                      key={capability.label}
+                    >
+                      <CapabilityIcon className={`mt-0.5 shrink-0 ${capability.status === "Planned" ? "text-[#94a3ad]" : "text-[#247b78]"}`} size={15} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold leading-5 text-[#334b5b]">{capability.label}</p>
+                        <span className={`mt-1 inline-block text-[9px] font-semibold ${capability.status === "Planned" ? "text-[#82909d]" : "text-[#247b78]"}`}>{capability.status}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p className="mt-4 flex items-start justify-center gap-2 text-center text-[10px] leading-4 text-[#718293]">
+          <ShieldCheck className="mt-0.5 shrink-0 text-[#247b78]" size={13} aria-hidden="true" />
+          <span>Synthetic records. Role access is simulated; capabilities marked Planned are not available in the prototype.</span>
+        </p>
+      </div>
+
+      <style jsx>{`
+        @keyframes rolePreviewEnter {
+          from { opacity: 0; transform: translateY(5px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .role-option { min-height: 78px; }
+        .role-preview-enter { animation: rolePreviewEnter 220ms ease-out both; }
+        @media (prefers-reduced-motion: reduce) {
+          .role-preview-enter { animation: none; }
+        }
+      `}</style>
     </main>
   );
 }
