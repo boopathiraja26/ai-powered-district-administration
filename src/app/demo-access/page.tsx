@@ -279,71 +279,7 @@ export default function DemoAccess() {
         </p>
       </div>
 
-      <style jsx>{`
-        @keyframes rolePreviewEnter {
-          from { opacity: 0; transform: translateY(5px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes demoHeaderMarquee {
-          from { transform: translateX(-33.333333%); }
-          to { transform: translateX(0); }
-        }
-        .demo-header-marquee {
-          position: relative;
-          height: 100%;
-          overflow: hidden;
-        }
-        .demo-header-marquee::before,
-        .demo-header-marquee::after {
-          position: absolute;
-          z-index: 1;
-          top: 0;
-          bottom: 0;
-          width: 28px;
-          content: "";
-          pointer-events: none;
-        }
-        .demo-header-marquee::before {
-          left: 0;
-          background: linear-gradient(to right, #fff 20%, transparent);
-        }
-        .demo-header-marquee::after {
-          right: 0;
-          background: linear-gradient(to left, #fff 20%, transparent);
-        }
-        .demo-header-marquee__track {
-          display: flex;
-          width: max-content;
-          height: 100%;
-          animation: demoHeaderMarquee 23s linear infinite;
-          will-change: transform;
-        }
-        .demo-header-marquee__sequence {
-          display: flex;
-          flex: none;
-          align-items: center;
-          gap: 0.65rem;
-          padding-right: 2rem;
-          color: #142b3d;
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.02em;
-          white-space: nowrap;
-        }
-        .demo-header-marquee__separator {
-          color: #247b78;
-        }
-        .role-option { min-height: 78px; }
-        .role-preview-enter { animation: rolePreviewEnter 220ms ease-out both; }
-        @media (prefers-reduced-motion: reduce) {
-          .demo-header-marquee__track {
-            animation: none;
-            transform: translateX(0);
-            will-change: auto;
-          }
-          .role-preview-enter { animation: none; }
-        }
-      `}</style>
+
     </main>
   );
 }
