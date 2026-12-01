@@ -24,10 +24,10 @@ const groups = [
 export default function AppLayout({children}:{children:React.ReactNode}) {
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#142b3d]">
-      <aside className="fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r border-[#e2e8f0] bg-white">
-        <div className="flex h-[72px] items-center gap-3 border-b border-[#edf1f3] px-5">
+      <aside className="fixed inset-y-0 left-0 z-40 flex w-62.5 flex-col border-r border-[#e2e8f0] bg-white">
+        <div className="flex h-18 items-center gap-3 border-b border-[#edf1f3] px-5">
           <div className="grid size-9 place-items-center rounded-md bg-[#142b3d] text-sm font-bold text-white">D</div>
-          <div><div className="text-[14px] font-bold leading-none">DistrictOps AI</div><div className="mt-1.5 text-[8px] font-bold tracking-[0.16em] text-[#247b78]">OPERATIONS PLATFORM</div></div>
+          <div><div className="text-sm font-bold leading-none">DistrictOps AI</div><div className="mt-1.5 text-[8px] font-bold tracking-[0.16em] text-[#247b78]">OPERATIONS PLATFORM</div></div>
         </div>
         <button className="mx-4 mt-4 flex h-9 items-center gap-2 rounded-md border border-[#edf1f3] bg-[#fafbfb] px-3 text-xs text-[#82909d]"><Search size={14}/> Find a workspace</button>
         <nav className="flex-1 overflow-y-auto px-3 py-5">
@@ -36,7 +36,7 @@ export default function AppLayout({children}:{children:React.ReactNode}) {
               <div className="mb-2 px-2 text-[9px] font-bold tracking-[0.16em] text-[#8a9aa6]">{group.label.toUpperCase()}</div>
               {group.items.map(item=>{
                 const active=item.href.includes("dashboard");
-                return <Link key={item.href} href={item.href} className={`mb-1 flex h-10 items-center gap-3 rounded-md px-2 text-[12px] font-medium ${active?"bg-[#edf4f4] text-[#247b78]":"text-[#526273] hover:bg-[#f7f9fa]"}`}><span className={`grid size-7 place-items-center rounded text-[9px] font-bold ${active?"bg-[#247b78] text-white":"bg-[#eef2f4] text-[#65798a]"}`}>{item.short}</span>{item.name}</Link>
+                return <Link key={item.href} href={item.href} className={`mb-1 flex h-10 items-center gap-3 rounded-md px-2 text-xs/4.5 font-medium ${active?"bg-[#edf4f4] text-[#247b78]":"text-[#526273] hover:bg-[#f7f9fa]"}`}><span className={`grid size-7 place-items-center rounded text-[9px] font-bold ${active?"bg-[#247b78] text-white":"bg-[#eef2f4] text-[#65798a]"}`}>{item.short}</span>{item.name}</Link>
               })}
             </div>
           ))}
@@ -46,8 +46,8 @@ export default function AppLayout({children}:{children:React.ReactNode}) {
           <Link href="/" className="flex h-8 items-center gap-2 px-2 text-xs text-[#64748b]"><Settings size={14}/> Exit demo</Link>
         </div>
       </aside>
-      <div className="ml-[250px] min-h-screen">
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[#e5eaee] bg-white px-8">
+      <div className="ml-62.5 min-h-screen">
+        <header className="sticky top-0 z-30 flex h-18 items-center justify-between border-b border-[#e5eaee] bg-white px-8">
           <div className="flex items-center gap-2 text-xs text-[#64748b]"><span>District administration</span><span>/</span><b className="text-[#142b3d]">District workspace</b></div>
           <div className="flex items-center gap-4">
             <button className="flex h-9 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-xs">Department: <b>District Administration</b></button>

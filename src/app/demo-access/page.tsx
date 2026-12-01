@@ -164,8 +164,8 @@ export default function DemoAccess() {
 
   return (
     <main className="min-h-screen bg-[#f5f6f8] text-[#142b3d]">
-      <header className="h-[72px] border-b border-[#e2e8f0] bg-white">
-        <div className="mx-auto flex h-full w-full max-w-[1100px] items-center gap-5 px-5">
+      <header className="h-18 border-b border-[#e2e8f0] bg-white">
+        <div className="mx-auto flex h-full w-full max-w-275 items-center gap-5 px-5">
           <div className="demo-header-marquee min-w-0 flex-1" aria-hidden="true">
             <div className="demo-header-marquee__track">
               {[0, 1, 2].map((copy) => (
@@ -187,7 +187,7 @@ export default function DemoAccess() {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-[1100px] px-5 pb-12 pt-10 sm:pt-14">
+      <div className="mx-auto w-full max-w-275 px-5 pb-12 pt-10 sm:pt-14">
         <section className="text-center">
           <span className="text-[10px] font-extrabold tracking-[0.16em] text-[#247b78]">DEMO WORKSPACE</span>
           <h1 className="mt-3 text-[34px] font-semibold leading-tight tracking-[-0.04em] sm:text-[40px]">Explore district operations.</h1>
@@ -238,7 +238,7 @@ export default function DemoAccess() {
                 <div className="min-w-0">
                   <span className="text-[9px] font-extrabold tracking-[0.14em] text-[#247b78]">WORKSPACE PREVIEW</span>
                   <h2 className="mt-1 text-[19px] font-semibold tracking-[-0.025em]" aria-live="polite">{activeRole.label}</h2>
-                  <p className="mt-1.5 max-w-[650px] text-[13px] leading-5 text-[#64748b]">{activeRole.description}</p>
+                  <p className="mt-1.5 max-w-162.5 text-[13px] leading-5 text-[#64748b]">{activeRole.description}</p>
                 </div>
               </div>
               <button

@@ -23,7 +23,7 @@ export default function Dashboard() {
           [1,"Overdue / at risk","Past due or requiring follow-up",AlertCircle,"#dc2626"]
         ].map(([n,label,sub,Icon,color])=>{
           const I=Icon as typeof Clock3;
-          return <div key={String(label)} className="min-h-[112px] rounded-lg border border-[#e2e8f0] bg-white p-5"><div className="flex items-start justify-between"><div className="text-2xl font-semibold">{String(n)}</div><I size={16} color={String(color)}/></div><div className="mt-3 text-xs font-semibold">{String(label)}</div><div className="mt-1 text-[10px] text-[#82909d]">{String(sub)}</div></div>
+          return <div key={String(label)} className="min-h-28 rounded-lg border border-[#e2e8f0] bg-white p-5"><div className="flex items-start justify-between"><div className="text-2xl font-semibold">{String(n)}</div><I size={16} color={String(color)}/></div><div className="mt-3 text-xs font-semibold">{String(label)}</div><div className="mt-1 text-[10px] text-[#82909d]">{String(sub)}</div></div>
         })}
       </section>
 

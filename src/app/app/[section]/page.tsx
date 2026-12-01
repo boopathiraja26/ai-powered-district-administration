@@ -47,7 +47,7 @@ export default async function SectionPage({params}:{params:Promise<{section:stri
       <div className="mb-6 flex items-end justify-between"><div><div className="text-[11px] font-semibold text-[#247b78]">DISTRICT OPERATIONS</div><h1 className="mt-1 text-[26px] font-semibold tracking-[-0.03em]">{page.title}</h1><p className="mt-2 text-xs text-[#64748b]">{page.subtitle}</p></div><button className="flex h-9 items-center gap-2 rounded-md bg-[#247b78] px-4 text-xs font-semibold text-white"><Plus size={14}/> Add record</button></div>
       <div className="rounded-lg border border-[#e2e8f0] bg-white">
         <div className="flex h-14 items-center justify-between border-b border-[#edf1f3] px-4">
-          <div className="flex h-8 w-[260px] items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-xs text-[#82909d]"><Search size={13}/> Search records</div>
+          <div className="flex h-8 w-65 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-xs text-[#82909d]"><Search size={13}/> Search records</div>
           <div className="flex gap-2"><button className="flex h-8 items-center gap-2 rounded-md border border-[#e2e8f0] px-3 text-[11px]"><Filter size={12}/> Filter</button><button className="grid size-8 place-items-center rounded-md border border-[#e2e8f0]"><SlidersHorizontal size={13}/></button></div>
         </div>
         <div className="overflow-x-auto">
