@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, Bell, BriefcaseBusiness, ClipboardCheck, FileText, LayoutDashboard, ListChecks, Search, Settings, Sparkles, UserRound, UsersRound } from "lucide-react";
+import { BarChart3, Bell, BriefcaseBusiness, ClipboardCheck, FileText, LayoutDashboard, ListChecks, Search, Settings, UserRound, UsersRound } from "lucide-react";
 
 const groups = [
   { label:"Overview", items:[
@@ -36,7 +36,6 @@ export default function AppLayout({children}:{children:React.ReactNode}) {
               <div className="mb-2 px-2 text-[9px] font-bold tracking-[0.16em] text-[#8a9aa6]">{group.label.toUpperCase()}</div>
               {group.items.map(item=>{
                 const active=item.href.includes("dashboard");
-                const Icon=item.icon;
                 return <Link key={item.href} href={item.href} className={`mb-1 flex h-10 items-center gap-3 rounded-md px-2 text-[12px] font-medium ${active?"bg-[#edf4f4] text-[#247b78]":"text-[#526273] hover:bg-[#f7f9fa]"}`}><span className={`grid size-7 place-items-center rounded text-[9px] font-bold ${active?"bg-[#247b78] text-white":"bg-[#eef2f4] text-[#65798a]"}`}>{item.short}</span>{item.name}</Link>
               })}
             </div>
