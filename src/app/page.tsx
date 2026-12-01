@@ -18,22 +18,22 @@ const stages = [
   {
     eyebrow: "01 / CITIZEN SERVICES",
     title: "Understand every request.",
-    copy: "A citizen complaint is received in plain language, structured by the platform and presented for officer review before departmental routing.",
+    copy: "Simplify citizen requests, grievance routing and certificate assistance through intelligent analysis and officer review.",
   },
   {
     eyebrow: "02 / ADMINISTRATIVE OPERATIONS",
     title: "Coordinate every action.",
-    copy: "An approved instruction becomes owned tasks with deadlines, field inspections and evidence attached to the same accountable work record.",
+    copy: "Connect departments, responsibilities, deadlines, files, meetings and field activities within accountable operational records.",
   },
   {
-    eyebrow: "03 / KNOWLEDGE & AI",
+    eyebrow: "03 / KNOWLEDGE AND AI ASSISTANCE",
     title: "Make informed decisions.",
-    copy: "Officers retrieve approved circulars, inspect cited passages and review an illustrative AI recommendation before taking action.",
+    copy: "Retrieve relevant administrative documents and review evidence-backed AI recommendations.",
   },
   {
-    eyebrow: "04 / DISTRICT INTELLIGENCE",
+    eyebrow: "04 / DISTRICT OPERATIONS INTELLIGENCE",
     title: "Verify every outcome.",
-    copy: "Department progress, exceptions and approvals remain connected to work records until an officer verifies the outcome.",
+    copy: "Monitor departmental responsibilities, deadlines, pending approvals and verified outcomes.",
   },
 ] as const;
 
@@ -62,67 +62,26 @@ function Header() {
 }
 
 function HeroPreview() {
+  const capabilities = [
+    ["Citizen Services", "Accessible, accountable public services."],
+    ["Administrative Operations", "Connected responsibilities and departmental work."],
+    ["Knowledge & AI Assistance", "Informed decisions, supported by evidence."],
+    ["District Operations Intelligence", "Operational visibility and verified outcomes."],
+  ];
+
   return (
-    <div className="hero-preview" aria-label="Read-only district operations preview">
-      <div className="preview-shell">
-        <div className="preview-topbar">
-          <div className="preview-dots"><i /><i /><i /></div>
-          <span>Coastal District · Collector workspace</span>
-          <div className="preview-avatar">RM</div>
-        </div>
-        <div className="preview-body">
-          <aside className="preview-sidebar" aria-hidden="true">
-            <div className="mini-brand"><span>D</span><b>DistrictOps</b></div>
-            {["Overview", "Grievances", "Tasks", "Departments", "Knowledge"].map((item, i) => (
-              <div className={i === 0 ? "mini-nav active" : "mini-nav"} key={item}>{item}</div>
-            ))}
-          </aside>
-          <section className="preview-main">
-            <div className="preview-heading">
-              <div><small>DISTRICT OPERATIONS</small><h3>Collector dashboard</h3></div>
-              <span className="preview-filter">Last 30 days</span>
-            </div>
-            <div className="preview-metrics">
-              <article><strong>7</strong><span>Active tasks</span><small>Across departments</small></article>
-              <article><strong>1</strong><span>Pending review</span><small>Needs acknowledgement</small></article>
-              <article><strong>2</strong><span>In progress</span><small>Updates recorded</small></article>
-              <article><strong>1</strong><span>Completed</span><small>Officer verified</small></article>
-            </div>
-            <div className="preview-grid">
-              <article className="progress-panel">
-                <div className="panel-title"><b>Department progress</b><span>View report</span></div>
-                {[
-                  ["Public Works", "0", "0"],
-                  ["Health", "0", "0"],
-                  ["Education", "0", "0"],
-                  ["Civil Supplies", "0", "0"],
-                  ["Agriculture", "100", "1"],
-                ].map(([name, value, count], i) => (
-                  <div className="progress-row" key={name}>
-                    <div><b>{name}</b><small>{count}/{i === 4 ? "1" : "1"} complete</small></div>
-                    <div className="progress-track"><i style={{ width: `${value}%` }} /></div>
-                    <em>{value}%</em>
-                  </div>
-                ))}
-              </article>
-              <article className="attention-panel">
-                <div className="panel-title"><b>Requires attention</b><span>View all</span></div>
-                {[
-                  ["Verify ration card applications", "Acknowledgement pending", "warn"],
-                  ["Prepare school repair estimate", "Clarification required", "warn"],
-                  ["Clear blocked drains in Ward 6", "Overdue", "error"],
-                  ["Complete crop loss verification", "Completed", "success"],
-                ].map(([title, status, tone]) => (
-                  <div className="attention-row" key={title}>
-                    <i className={tone} />
-                    <div><b>{title}</b><small>{status}</small></div>
-                  </div>
-                ))}
-              </article>
-            </div>
-          </section>
-        </div>
+    <div className="hero-preview">
+      <div className="overview-rail" aria-label="Four connected platform capabilities">
+        {capabilities.map(([title, copy], i) => (
+          <div className="overview-capability" key={title}>
+            <span className="overview-node" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h2>{title}</h2>
+            <p>{copy}</p>
+          </div>
+        ))}
       </div>
+      <div className="overview-record"><span />Shared Accountable Work Record</div>
+      <p className="hero-principle">AI assists. Software executes. <strong>Authorised officers decide.</strong></p>
     </div>
   );
 }
@@ -157,19 +116,19 @@ function OperationsVisual({compact = false}: {compact?: boolean}) {
     <div className={`stage-ui operations-ui ${compact ? "compact-ui" : ""}`}>
       <div className="stage-toolbar">
         <div><span className="stage-icon"><Layers3 size={14} /></span><b>Administrative coordination</b></div>
-        <span className="live-pill">AWR · T-2609</span>
+        <span className="live-pill">AWR-2609 · Illustrative</span>
       </div>
       <div className="instruction-row">
-        <div className="instruction-card"><small>COLLECTOR INSTRUCTION</small><b>Prepare school repair estimate</b><span>Education department · due 12 Nov</span></div>
+        <div className="instruction-card"><small>ADMINISTRATIVE INSTRUCTION</small><b>Resolve Ward 12 water outage</b><span>Public Works · due 14 Nov</span></div>
         <ArrowRight className="instruction-arrow" size={20}/>
-        <div className="task-card"><small>CREATED TASK</small><b>Assigned to N. Iyer</b><span>Acknowledgement required</span></div>
+        <div className="task-card"><small>DEPARTMENT ASSIGNMENT</small><b>Inspect Ward 12 supply</b><span>Assigned to N. Iyer</span></div>
       </div>
       <div className="task-lanes">
-        <div><span>Department task</span><b>Estimate preparation</b><small>In progress</small></div>
+        <div><span>Department task</span><b>Check water point</b><small>In progress</small></div>
         <span className="lane-line" />
-        <div><span>Field inspection</span><b>Roof condition report</b><small>Evidence pending</small></div>
+        <div><span>Field evidence</span><b>Supply restored</b><small>Update pending</small></div>
         <span className="lane-line" />
-        <div><span>Supervisory review</span><b>Verify outcome</b><small>Awaiting officer</small></div>
+        <div><span>Officer review</span><b>Verify resolution</b><small>Awaiting officer</small></div>
       </div>
     </div>
   );
@@ -207,26 +166,82 @@ function IntelligenceVisual({compact = false}: {compact?: boolean}) {
     <div className={`stage-ui intelligence-ui ${compact ? "compact-ui" : ""}`}>
       <div className="stage-toolbar">
         <div><span className="stage-icon"><CircleGauge size={14} /></span><b>District operations intelligence</b></div>
-        <span className="live-pill">Verified records</span>
+        <span className="live-pill">Illustrative</span>
       </div>
       <div className="intelligence-metrics">
-        <div><strong>7</strong><span>Active work</span></div>
+        <div><strong>1</strong><span>Active work</span></div>
         <div><strong>1</strong><span>At risk</span></div>
-        <div><strong>1</strong><span>Verified</span></div>
+        <div><strong>1</strong><span>Verified outcome</span></div>
       </div>
       <div className="intelligence-grid">
         <article className="awr-panel">
-          <small>CONNECTED WORK RECORDS</small>
-          {["Public Works · 7 tasks", "Health · 0 tasks", "Education · 0 tasks", "Agriculture · 1 complete"].map((item, i) => (
-            <div key={item}><b>{item}</b><span className="awr-track"><i style={{ width: i === 3 ? "100%" : i === 0 ? "38%" : "0%" }} /></span></div>
-          ))}
+          <small>DEPARTMENT PROGRESS</small>
+          <div><b>Public Works · Ward 12 response</b><span className="awr-track"><i style={{ width: "100%" }} /></span></div>
         </article>
         <article className="approval-panel">
-          <small>PENDING APPROVALS</small>
-          <div><i className="warn-dot" /><b>Ration card applications</b><span>Acknowledgement</span></div>
-          <div><i className="warn-dot" /><b>School repair estimate</b><span>Clarification</span></div>
-          <div><i className="success-dot" /><b>Crop loss verification</b><span>Verified</span></div>
+          <small>OUTCOME REVIEW</small>
+          <div><i className="success-dot" /><b>Water supply update</b><span>Verified</span></div>
+          <div><i className="success-dot" /><b>Ward 12 response</b><span>Officer approved</span></div>
+          <div><i className="success-dot" /><b>AWR-2609</b><span>Record linked</span></div>
         </article>
+      </div>
+    </div>
+  );
+}
+
+function ProductCanvas({active}: {active: number}) {
+  const scenes = [
+    {
+      label: "CITIZEN SERVICES",
+      status: "Officer review required",
+      steps: ["Citizen request", "AI-assisted classification", "Officer-approved routing"],
+    },
+    {
+      label: "ADMINISTRATIVE OPERATIONS",
+      status: "Progress and evidence connected",
+      steps: ["Administrative instruction", "Department assignment", "Progress and evidence"],
+    },
+    {
+      label: "KNOWLEDGE AND AI ASSISTANCE",
+      status: "Recommendation awaits human review",
+      steps: ["Officer question", "Relevant source retrieval", "Cited recommendation", "Human review"],
+    },
+    {
+      label: "DISTRICT OPERATIONS INTELLIGENCE",
+      status: "Officer verified restoration outcome",
+      steps: ["Operational progress", "Approval review", "Verified outcome"],
+    },
+  ] as const;
+  const scene = scenes[active];
+
+  return (
+    <div className="sticky-frame" data-stage={active} aria-label={`${scene.label} illustrative workflow`}>
+      <div className="product-canvas">
+        <div className="canvas-header">
+          <div><span className="canvas-mark" /><span>ACCOUNTABLE WORK RECORD</span></div>
+          <span className="canvas-synthetic">Illustrative · synthetic</span>
+        </div>
+        <div className="canvas-context">
+          <span>{scene.label}</span>
+          <h3>Drinking-water outage · Ward 12</h3>
+          <p>One request, connected through review to a verified outcome.</p>
+        </div>
+        <div className="canvas-scene" key={active}>
+          <div className={`canvas-steps canvas-steps-${scene.steps.length}`}>
+            <div className="canvas-route"><i className="canvas-cursor" /></div>
+            {scene.steps.map((step, i) => (
+              <div className="canvas-step" key={step} style={{ animationDelay: `${i * 110}ms` }}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <b>{step}</b>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="canvas-status"><i /><span>{scene.status}</span></div>
+        <div className="canvas-footer">
+          <span>AWR-2609 · Public Works</span>
+          <span>AI output is illustrative, not live</span>
+        </div>
       </div>
     </div>
   );
@@ -250,8 +265,6 @@ function Scrollytelling() {
     return () => observer.disconnect();
   }, []);
 
-  const visual = [<CitizenVisual key="0"/>, <OperationsVisual key="1"/>, <KnowledgeVisual key="2"/>, <IntelligenceVisual key="3"/>][active];
-
   return (
     <section className="scrolly-section" id="workflows">
       <div className="scrolly-heading">
@@ -260,9 +273,9 @@ function Scrollytelling() {
       </div>
       <div className="scrolly-layout">
         <div className="sticky-column">
-          <div className="sticky-frame" key={active}>{visual}</div>
+          <ProductCanvas active={active} />
           <div className="stage-progress" aria-label={`Stage ${active + 1} of 4`}>
-            {stages.map((_, i) => <button key={i} type="button" tabIndex={-1} className={i === active ? "active" : ""} aria-label={`Stage ${i + 1}`} />)}
+            {stages.map((_, i) => <span key={i} aria-hidden="true" className={i === active ? "active" : ""} />)}
           </div>
         </div>
         <div className="stage-column">
@@ -394,7 +407,7 @@ export default function Home() {
       <style jsx global>{`
         :root { --landing-navy:#142b3d; --landing-teal:#247b78; --landing-bg:#f5f6f8; --landing-border:#e2e8f0; --landing-muted:#64748b; }
         html { scroll-behavior:smooth; }
-        .landing-page { overflow:hidden; background:#fdfdfc; color:var(--landing-navy); }
+        .landing-page { background:#fdfdfc; color:var(--landing-navy); }
         .landing-header { position:sticky; top:0; z-index:50; height:72px; border-bottom:1px solid rgba(220,228,233,.92); background:rgba(255,255,255,.94); backdrop-filter:blur(14px); }
         .landing-nav { width:min(1180px,calc(100% - 48px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; }
         .brand { display:flex; align-items:center; gap:11px; color:var(--landing-navy); text-decoration:none; }
@@ -423,36 +436,20 @@ export default function Home() {
         .primary-cta:hover { background:#1d3b52; transform:translateY(-1px); }
         .secondary-cta { border:1px solid #d9e2e7; background:rgba(255,255,255,.78); color:var(--landing-navy); }
         .secondary-cta:hover { border-color:#bccbd3; background:white; }
-        .hero-preview { position:relative; z-index:2; width:min(1060px,88vw); height:460px; margin:54px auto 0; animation:previewIn .9s .12s ease-out both; }
-        .preview-shell { height:100%; overflow:hidden; border:1px solid rgba(190,205,213,.95); border-bottom:0; border-radius:10px 10px 0 0; background:white; text-align:left; box-shadow:0 30px 80px rgba(27,57,78,.16); }
-        .preview-topbar { height:44px; display:grid; grid-template-columns:100px 1fr 100px; align-items:center; border-bottom:1px solid #edf1f3; padding:0 14px; color:#7a8b99; font-size:9px; text-align:center; }
-        .preview-dots { display:flex; gap:5px; } .preview-dots i { width:7px; height:7px; border-radius:50%; background:#dbe3e7; }
-        .preview-avatar { justify-self:end; width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:#eaf2f3; color:var(--landing-teal); font-size:8px; font-weight:800; }
-        .preview-body { height:416px; display:grid; grid-template-columns:150px 1fr; }
-        .preview-sidebar { border-right:1px solid #edf1f3; padding:12px 10px; background:#fbfcfc; }
-        .mini-brand { height:38px; display:flex; align-items:center; gap:8px; padding:0 8px; margin-bottom:12px; }
-        .mini-brand span { width:24px; height:24px; display:grid; place-items:center; border-radius:5px; background:var(--landing-navy); color:white; font-size:9px; }
-        .mini-brand b { font-size:10px; }
-        .mini-nav { height:31px; display:flex; align-items:center; border-radius:5px; padding:0 9px; color:#7a8996; font-size:9px; }
-        .mini-nav.active { background:#eaf2f3; color:var(--landing-teal); font-weight:800; }
-        .preview-main { min-width:0; padding:18px 20px; }
-        .preview-heading { display:flex; justify-content:space-between; align-items:center; }
-        .preview-heading small { color:var(--landing-teal); font-size:7px; font-weight:800; letter-spacing:.12em; }
-        .preview-heading h3 { margin:4px 0 0; font-size:16px; }
-        .preview-filter { border:1px solid #e2e8f0; border-radius:5px; padding:7px 9px; color:#64748b; font-size:8px; }
-        .preview-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:16px; }
-        .preview-metrics article { height:74px; border:1px solid #e5eaee; border-radius:6px; padding:10px; }
-        .preview-metrics strong { display:block; font-size:18px; } .preview-metrics span { display:block; margin-top:5px; font-size:8px; font-weight:800; } .preview-metrics small { display:block; margin-top:3px; color:#8a99a6; font-size:7px; }
-        .preview-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:8px; margin-top:8px; }
-        .progress-panel,.attention-panel { height:215px; border:1px solid #e5eaee; border-radius:6px; padding:12px; }
-        .panel-title { display:flex; justify-content:space-between; align-items:center; font-size:9px; } .panel-title span { color:var(--landing-teal); font-size:7px; }
-        .progress-row { display:grid; grid-template-columns:104px 1fr 32px; align-items:center; gap:8px; height:33px; }
-        .progress-row b { display:block; font-size:8px; } .progress-row small { display:block; margin-top:2px; color:#8a99a6; font-size:7px; }
-        .progress-track { height:5px; border-radius:4px; background:#edf1f3; } .progress-track i { display:block; height:100%; border-radius:4px; background:var(--landing-teal); }
-        .progress-row em { font-size:8px; color:#64748b; font-style:normal; text-align:right; }
-        .attention-row { height:43px; display:flex; align-items:flex-start; gap:8px; border-bottom:1px solid #edf1f3; padding-top:9px; } .attention-row:last-child { border:0; }
-        .attention-row>i { width:6px; height:6px; border-radius:50%; margin-top:3px; background:#d97706; } .attention-row>i.error { background:#dc2626; } .attention-row>i.success { background:#16865d; }
-        .attention-row b { display:block; font-size:8px; } .attention-row small { display:block; margin-top:3px; color:#8796a3; font-size:7px; }
+        .hero-preview { position:relative; z-index:2; width:min(1080px,88vw); margin:62px auto 0; animation:previewIn .9s .12s ease-out both; }
+        .overview-rail { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+        .overview-rail::before { content:""; position:absolute; top:15px; left:12.5%; right:12.5%; height:1px; background:#c7d9da; pointer-events:none; }
+        .overview-capability { position:relative; z-index:1; padding:0 20px; text-align:center; }
+        .overview-node { width:31px; height:31px; display:grid; place-items:center; margin:0 auto 15px; border:1px solid #c6d9d9; border-radius:50%; background:#f5f8f8; color:var(--landing-teal); font-size:8px; font-weight:850; animation:nodePulse 5s ease-in-out infinite; }
+        .overview-capability:nth-child(2) .overview-node { animation-delay:.35s; }
+        .overview-capability:nth-child(3) .overview-node { animation-delay:.7s; }
+        .overview-capability:nth-child(4) .overview-node { animation-delay:1.05s; }
+        .overview-capability h2 { margin:0; font-size:13px; letter-spacing:-.01em; }
+        .overview-capability p { max-width:210px; margin:8px auto 0; color:var(--landing-muted); font-size:11px; line-height:1.55; }
+        .overview-record { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:25px; color:#506775; font-size:10px; font-weight:750; letter-spacing:.02em; }
+        .overview-record span { width:7px; height:7px; border-radius:50%; background:var(--landing-teal); box-shadow:0 0 0 4px rgba(36,123,120,.1); }
+        .hero-principle { margin:18px 0 0; color:#64748b; font-size:12px; letter-spacing:.01em; }
+        .hero-principle strong { color:var(--landing-navy); font-weight:750; }
         .section-inner { width:min(1180px,calc(100% - 48px)); margin:auto; }
         .platform-section { padding:110px 0 100px; background:white; scroll-margin-top:72px; }
         .platform-intro,.scrolly-heading,.section-heading { display:flex; align-items:end; justify-content:space-between; }
@@ -467,12 +464,35 @@ export default function Home() {
         .scrolly-heading { width:min(1180px,calc(100% - 48px)); margin:auto; }
         .scrolly-heading p { width:390px; margin:0 0 5px; color:var(--landing-muted); font-size:13px; line-height:1.7; }
         .scrolly-layout { width:min(1180px,calc(100% - 48px)); margin:48px auto 0; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr); gap:70px; align-items:start; }
-        .sticky-column { position:sticky; top:112px; height:590px; }
-        .sticky-frame { height:520px; display:flex; align-items:center; justify-content:center; border:1px solid #dde6e9; border-radius:10px; background:#eef3f4; overflow:hidden; animation:stageIn .38s ease-out both; }
+        .sticky-column { position:sticky; top:96px; height:max-content; }
+        .sticky-frame { height:500px; display:flex; align-items:center; justify-content:center; border:1px solid #dde6e9; border-radius:10px; background:#eef3f4; padding:20px; }
+        .product-canvas { width:100%; height:100%; display:flex; flex-direction:column; border:1px solid #dfe7ea; border-radius:8px; background:white; box-shadow:0 18px 50px rgba(20,43,61,.08); overflow:hidden; }
+        .canvas-header { height:44px; min-height:44px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #edf1f3; padding:0 16px; color:#718293; font-size:8px; font-weight:850; letter-spacing:.09em; }
+        .canvas-header>div { display:flex; align-items:center; gap:8px; }
+        .canvas-mark { width:7px; height:7px; border-radius:50%; background:var(--landing-teal); }
+        .canvas-synthetic { color:#718293; font-size:8px; font-weight:650; letter-spacing:0; }
+        .canvas-context { padding:24px 24px 10px; }
+        .canvas-context>span { color:var(--landing-teal); font-size:8px; font-weight:850; letter-spacing:.13em; }
+        .canvas-context h3 { margin:9px 0 6px; font-size:20px; letter-spacing:-.025em; }
+        .canvas-context p { margin:0; color:var(--landing-muted); font-size:10px; line-height:1.5; }
+        .canvas-scene { flex:1; min-height:126px; display:flex; align-items:center; padding:0 24px; }
+        .canvas-steps { position:relative; width:100%; display:grid; gap:10px; }
+        .canvas-steps-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .canvas-steps-4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+        .canvas-route { position:absolute; top:14px; left:calc(16.66% - 4px); right:calc(16.66% - 4px); height:1px; background:#dce7e8; pointer-events:none; }
+        .canvas-steps-4 .canvas-route { left:12.5%; right:12.5%; }
+        .canvas-route::after { content:""; position:absolute; inset:0; background:var(--landing-teal); transform:scaleX(0); transform-origin:left; animation:routeDraw 2.8s .2s ease-out forwards; }
+        .canvas-cursor { position:absolute; z-index:1; left:0; top:50%; width:7px; height:7px; border:1px solid white; border-radius:50%; background:var(--landing-teal); box-shadow:0 0 0 3px rgba(36,123,120,.14); transform:translate(-50%,-50%); pointer-events:none; animation:cursorTravel 3.2s .15s ease-in-out both; }
+        .canvas-step { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; text-align:center; animation:stepAppear .45s ease-out both; }
+        .canvas-step>span { width:28px; height:28px; display:grid; place-items:center; border:1px solid #cbdcdd; border-radius:50%; background:white; color:var(--landing-teal); font-size:8px; font-weight:800; }
+        .canvas-step b { max-width:126px; margin-top:12px; color:#405565; font-size:9px; line-height:1.45; font-weight:700; }
+        .canvas-status { min-height:40px; display:flex; align-items:center; gap:8px; margin:0 24px; border-top:1px solid #edf1f3; color:#526776; font-size:9px; }
+        .canvas-status i { width:6px; height:6px; border-radius:50%; background:#c28a36; }
+        .canvas-footer { min-height:34px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-top:1px solid #edf1f3; padding:0 16px; color:#8796a3; font-size:8px; }
         .stage-progress { display:flex; justify-content:center; gap:7px; margin-top:18px; }
-        .stage-progress button { width:28px; height:3px; border:0; border-radius:3px; background:#d5e0e3; padding:0; } .stage-progress button.active { background:var(--landing-teal); }
+        .stage-progress span { width:28px; height:3px; border-radius:3px; background:#d5e0e3; } .stage-progress span.active { background:var(--landing-teal); }
         .stage-column { padding-bottom:40px; }
-        .stage-story { min-height:520px; padding:58px 0 70px; opacity:.38; transition:opacity .35s ease, transform .35s ease; }
+        .stage-story { min-height:max(900px,100vh); padding:58px 0 70px; opacity:.38; transition:opacity .35s ease, transform .35s ease; }
         .stage-story.active { opacity:1; }
         .stage-story>span { color:var(--landing-teal); font-size:9px; font-weight:850; letter-spacing:.15em; }
         .stage-story h3 { max-width:420px; margin:12px 0 14px; font-size:34px; line-height:1.08; letter-spacing:-.035em; }
@@ -529,16 +549,27 @@ export default function Home() {
         .final-button { height:48px; display:inline-flex; align-items:center; gap:8px; border-radius:6px; background:var(--landing-navy); padding:0 18px; color:white; text-decoration:none; font-size:13px; font-weight:800; }
         .final-inner p { margin:10px 0 0; color:#82909d; font-size:9px; }
         @keyframes heroIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
-        @keyframes previewIn { from { opacity:0; transform:translateY(26px) scale(.985); } to { opacity:1; transform:none; } }
-        @keyframes stageIn { from { opacity:.3; transform:translateY(8px); } to { opacity:1; transform:none; } }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .hero-copy,.hero-preview,.sticky-frame { animation:none !important; } .landing-page * { transition:none !important; } }
+        @keyframes previewIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+        @keyframes nodePulse { 0%,100% { box-shadow:0 0 0 0 rgba(36,123,120,0); } 50% { box-shadow:0 0 0 4px rgba(36,123,120,.08); } }
+        @keyframes routeDraw { to { transform:scaleX(1); } }
+        @keyframes cursorTravel { 0% { left:0; } 78%,100% { left:100%; } }
+        @keyframes stepAppear { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior:auto; }
+          .hero-copy,.hero-preview,.overview-node,.canvas-route::after,.canvas-cursor,.canvas-step { animation:none !important; }
+          .canvas-route::after { transform:scaleX(1); }
+          .canvas-cursor { left:100%; }
+          .canvas-step { opacity:1; transform:none; }
+          .landing-page * { transition:none !important; }
+        }
         @media (max-width:900px) {
           .landing-nav { width:calc(100% - 32px); } .landing-nav nav a:not(.nav-demo) { display:none; } .landing-nav nav { gap:0; }
           .hero { min-height:760px; padding:64px 16px 0; } .hero h1 { font-size:clamp(42px,10vw,58px); } .hero-tagline { font-size:15px; } .hero-description { font-size:13px; }
-          .hero-preview { width:calc(100vw - 32px); height:380px; margin-top:42px; } .preview-shell { min-width:760px; transform-origin:top left; transform:scale(.72); } .hero-preview { overflow:hidden; }
+          .hero-preview { width:calc(100vw - 32px); margin-top:48px; } .overview-capability { padding:0 12px; }
           .platform-section,.connected-workflows { padding:80px 0; } .section-inner,.platform-intro,.scrolly-heading,.scrolly-layout,.final-inner { width:calc(100% - 32px); }
           .platform-intro,.scrolly-heading { display:block; } .platform-intro p,.scrolly-heading p { width:auto; max-width:520px; margin:18px 0 0; } .platform-intro h2,.scrolly-heading h2,.section-heading h2 { font-size:34px; }
           .capability-grid { grid-template-columns:1fr 1fr; } .capability-grid article:nth-child(2) { border-right:0; } .capability-grid article:nth-child(-n+2) { border-bottom:1px solid var(--landing-border); }
+          .overview-rail { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:26px; } .overview-rail::before { display:none; }
           .scrolly-layout { display:block; } .sticky-column { display:none; } .stage-column { padding:0; } .stage-story { min-height:auto; padding:70px 0; border-bottom:1px solid #e1e8ea; opacity:1; } .stage-story h3 { font-size:30px; }
           .compact-ui { display:block; width:100%; height:400px; margin-top:32px; } .compact-ui .citizen-grid { grid-template-columns:1fr 180px; }
           .workflow-grid { grid-template-columns:1fr; } .responsible-grid { grid-template-columns:1fr; gap:40px; } .outage-row { grid-template-columns:140px repeat(4,1fr); }
@@ -546,14 +577,16 @@ export default function Home() {
         @media (max-width:620px) {
           .brand strong { font-size:12px; } .brand small { font-size:7px; } .landing-nav .nav-demo { width:40px; padding:0; justify-content:center; font-size:0; }
           .hero { min-height:690px; } .hero h1 { font-size:43px; } .hero-actions { flex-direction:column; align-items:center; } .primary-cta,.secondary-cta { width:min(280px,100%); }
-          .hero-preview { height:250px; } .preview-shell { transform:scale(.48); } .platform-intro h2,.scrolly-heading h2,.section-heading h2,.responsible-ai h2,.final-inner h2 { font-size:32px; }
+          .hero-preview { margin-top:42px; } .overview-capability { padding:0 7px; } .overview-capability h2 { font-size:12px; } .overview-capability p { font-size:10px; }
+          .overview-record { margin-top:21px; font-size:9px; } .hero-principle { font-size:11px; line-height:1.6; }
+          .platform-intro h2,.scrolly-heading h2,.section-heading h2,.responsible-ai h2,.final-inner h2 { font-size:32px; }
           .capability-grid { grid-template-columns:1fr; } .capability-grid article { min-height:180px; border-right:0; border-bottom:1px solid var(--landing-border); } .capability-grid article:nth-child(2) { border-right:0; }
           .capability-grid h3 { margin-top:30px; } .stage-story { padding:56px 0; } .citizen-ui.compact-ui { height:520px; } .compact-ui .citizen-grid { height:468px; grid-template-columns:1fr; } .flow-column { display:none; }
-          .operations-ui.compact-ui { height:460px; } .instruction-row { height:170px; } .instruction-card { width:150px; } .task-card { width:150px; } .instruction-arrow { width:12px; }
+          .operations-ui.compact-ui { height:460px; } .instruction-row { height:auto; min-height:170px; flex-wrap:wrap; gap:8px; padding:14px 8px; } .instruction-card,.task-card { width:auto; min-width:0; flex:1 1 125px; } .instruction-arrow { display:none; }
           .task-lanes { grid-template-columns:1fr; gap:8px; padding:18px; } .task-lanes>div { height:82px; } .lane-line { display:none; }
           .knowledge-ui.compact-ui { height:520px; } .retrieval-grid { height:400px; grid-template-columns:1fr; } .answer-panel { display:none; }
           .intelligence-ui.compact-ui { height:520px; } .intelligence-grid { height:380px; grid-template-columns:1fr; } .approval-panel { display:none; }
-          .workflow-grid article { padding:18px; } .workflow-line { overflow:hidden; } .workflow-node span { font-size:8px; }
+          .workflow-grid article { padding:18px; } .workflow-line { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 4px; margin-top:28px; overflow:visible; } .workflow-grid article:last-child .workflow-line { grid-template-columns:repeat(2,minmax(0,1fr)); } .workflow-node:not(:last-child)::after { display:none; } .workflow-node span { font-size:8px; }
           .responsible-ai { padding:80px 0 60px; } .authority-panel { padding:12px 16px; } .outage-row { height:auto; grid-template-columns:1fr; gap:18px; padding:28px 0; } .outage-step { margin-left:4px; }
           .final-inner { display:block; } .final-inner>div:last-child { margin-top:28px; text-align:left; } .final-button { width:100%; justify-content:center; }
         }
